@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lumora Film – download stats</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0B0A09;color:#F4EDE3;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5}
+main{max-width:980px;margin:0 auto;padding:40px 20px 64px;display:flex;flex-direction:column;gap:28px}
+h1{margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:48px;text-transform:uppercase;line-height:1}
+h2{margin:0 0 12px;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#8A8076}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:#161412;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.tile b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1}
+.tile.total b{color:#E0702A}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #2A2522}
+th{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#8A8076;font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wrap{overflow-x:auto}
+button{background:#F4EDE3;color:#0B0A09;border:none;border-radius:999px;font:inherit;font-weight:600;padding:10px 18px;cursor:pointer}
+#msg{color:#CFC8C0}
+</style>
+</head>
+<body>
+<main>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="mono">LUMORA FILM · PRIVATE</span><h1>Download stats</h1></div>
+<button type="button" id="refresh">Refresh</button>
+</div>
+<p id="msg" class="mono">LOADING…</p>
+<section class="tiles" aria-label="Totals">
+<div class="tile"><span class="mono">WINDOWS</span><b id="t-win">–</b></div>
+<div class="tile"><span class="mono">MAC</span><b id="t-mac">–</b></div>
+<div class="tile"><span class="mono">ANDROID</span><b id="t-apk">–</b></div>
+<div class="tile total"><span class="mono">TOTAL</span><b id="t-all">–</b></div>
+</section>
+<section>
+<h2>By version</h2>
+<div class="wrap"><table><thead><tr><th>Version</th><th>Date</th><th class="n">Windows</th><th class="n">Mac</th><th class="n">Android</th><th class="n">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<p class="mono">COUNTS COME FROM GITHUB AND INCLUDE EVERY DOWNLOAD, INCLUDING REPEATS. ANDROID INCLUDES THE OLD FILMDESK.APK NAME AND APK BUILDS FROM THE FILM-DESK REPO.</p>
+</main>
+<script>
+(function () {
+  var REPOS = ['julian-ymo/lumora-film-downloads', 'julian-ymo/Film-Desk'];
+  function kind(name) {
+    if (/^LumoraFilm-Setup/i.test(name)) return 'win';
+    if (/^LumoraFilm-Mac/i.test(name)) return 'mac';
+    if (/\.apk$/i.test(name)) return 'apk';
+    return null;
+  }
+  function getAll(repo) {
+    var out = [];
+    function page(p) {
+      return fetch('https://api.github.com/repos/' + repo + '/releases?per_page=100&page=' + p, { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) {
+          if (r.status === 404) return [];
+          if (!r.ok) throw new Error(r.status === 403 ? 'GitHub limit reached. Try again in an hour.' : 'GitHub error ' + r.status);
+          return r.json();
+        })
+        .then(function (list) { out = out.concat(list); return list.length === 100 ? page(p + 1) : out; });
+    }
+    return page(1);
+  }
+  function fmt(n) { return n.toLocaleString(); }
+  function td(text, cls) { var c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; }
+  function load() {
+    var msg = document.getElementById('msg');
+    msg.textContent = 'LOADING…';
+    Promise.all(REPOS.map(getAll)).then(function (lists) {
+      var totals = { win: 0, mac: 0, apk: 0 }, rows = [];
+      lists.forEach(function (list, i) {
+        list.forEach(function (rel) {
+          var r = { v: (REPOS[i].indexOf('Film-Desk') > -1 ? 'Android ' : '') + rel.tag_name, d: (rel.published_at || '').slice(0, 10), win: 0, mac: 0, apk: 0 };
+          (rel.assets || []).forEach(function (a) { var k = kind(a.name); if (k) { r[k] += a.download_count; totals[k] += a.download_count; } });
+          if (r.win + r.mac + r.apk > 0 || i === 0) rows.push(r);
+        });
+      });
+      rows.sort(function (a, b) { return a.d < b.d ? 1 : -1; });
+      document.getElementById('t-win').textContent = fmt(totals.win);
+      document.getElementById('t-mac').textContent = fmt(totals.mac);
+      document.getElementById('t-apk').textContent = fmt(totals.apk);
+      document.getElementById('t-all').textContent = fmt(totals.win + totals.mac + totals.apk);
+      var body = document.getElementById('rows'); body.textContent = '';
+      rows.forEach(function (r) {
+        var tr = document.createElement('tr');
+        tr.appendChild(td(r.v)); tr.appendChild(td(r.d));
+        tr.appendChild(td(fmt(r.win), 'n')); tr.appendChild(td(fmt(r.mac), 'n')); tr.appendChild(td(fmt(r.apk), 'n'));
+        tr.appendChild(td(fmt(r.win + r.mac + r.apk), 'n'));
+        body.appendChild(tr);
+      });
+      if (!rows.length) { var tr = document.createElement('tr'); var c = td('No releases with downloads yet.'); c.colSpan = 6; tr.appendChild(c); body.appendChild(tr); }
+      msg.textContent = 'UPDATED ' + new Date().toLocaleString().toUpperCase();
+    }).catch(function (e) { msg.textContent = String(e.message || e).toUpperCase(); });
+  }
+  document.getElementById('refresh').addEventListener('click', load);
+  load();
+})();
+</script>
+</body>
+</html>

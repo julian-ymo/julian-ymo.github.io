@@ -3,331 +3,290 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumora Film – film looks for every frame</title>
-<meta name="description" content="Lumora Film is a free photo editor with 20 classic film simulations, a camera-style Q menu, pro tools, recipes and RAW editing. For Android, PC and tablet.">
-<meta property="og:title" content="Lumora Film – film looks for every frame">
-<meta property="og:description" content="Free photo editor with 20 classic film simulations, RAW editing, a Q menu and pro tools. Android and web.">
+<title>Lumora Film – film looks, now on desktop</title>
+<meta name="description" content="Lumora Film is a free photo editor for Windows, Mac and Android: 20 film simulations, RAW editing, Q Menu, Pro Edit, AI Cull and AI noise reduction. Your photos never leave your device.">
+<meta property="og:title" content="Lumora Film – film looks, now on desktop">
+<meta property="og:description" content="Free photo editor with 20 film simulations, RAW editing and AI tools. Windows, Mac and Android.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://julian-ymo.github.io/lumora-film/">
 <meta property="og:image" content="https://julian-ymo.github.io/lumora-film/images/cover-classic-neg.jpg">
 <link rel="canonical" href="https://julian-ymo.github.io/lumora-film/">
-<meta name="theme-color" content="#F6F1E9">
+<meta name="theme-color" content="#0B0A09">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%23F4EDE3'/%3E%3Cg fill='none' stroke='%23221A15' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M44 72V48h24M132 48h24v24M156 128v24h-24M68 152H44v-24'/%3E%3C/g%3E%3Ccircle cx='112' cy='94' r='30' fill='%23E0702A'/%3E%3Crect x='58' y='132' width='84' height='6' rx='3' fill='%23221A15'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/Film-Desk/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F6F1E9}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-a{color:#1E1915}a:hover{color:#B4531A}
-:focus-visible{outline:2px solid #B4531A;outline-offset:3px}
-#film-list button:hover span:nth-child(2){color:#B4531A}
-@media (max-width:700px){
-  header{padding:16px 20px !important}
-  header span{font-size:22px !important}
-  [style*="padding: 96px 32px"],[style*="padding: 104px 32px"]{padding:64px 20px !important}
-  [style*="padding: 56px 32px 96px"]{padding:40px 20px 64px !important}
-  h2{font-size:38px !important}
-  #top [style*="height: 640px"]{height:300px !important}
-  #film-list button span:last-child{display:none}
-  #top figcaption{padding-left:20px !important;padding-right:20px !important}
+body{margin:0;background:#0B0A09}
+a{color:#F4EDE3}a:hover{color:#E0702A}
+:focus-visible{outline:2px solid #E0702A;outline-offset:3px}
+#strip{scrollbar-width:thin;scrollbar-color:#3A332D transparent}
+.frame:hover img{filter:none !important}
+a[data-state="soon"]{opacity:.55;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.ticker{animation:tick 40s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}}
+@media (max-width:760px){
+  [style*="padding: 0 40px"]{padding-left:20px !important;padding-right:20px !important}
+  [style*="padding: 0 110px"]{padding:0 24px !important}
+  [style*="height: 700px"]{height:640px !important}
+  [style*="height: 72px; background: #000"]{height:40px !important}
+  [style*="font-size: 150px"]{font-size:64px !important}
+  [style*="font-size: 118px"]{font-size:50px !important}
+  [style*="font-size: 120px"]{font-size:76px !important}
+  [style*="font-size: 110px"]{font-size:72px !important}
+  [style*="font-size: 64px"]{font-size:40px !important}
+  [style*="font-size: 52px"]{font-size:30px !important}
+  [style*="right: 106px"],[style*="RATED F"],.rated{display:none !important}
+  [style*="left: 40px; top: 32px"],[style*="left: 40px; bottom: 32px"]{left:12px !important}
+  [style*="right: 40px; top: 32px"],[style*="right: 40px; bottom: 32px"]{right:12px !important}
+  [style*="minmax(420px"],[style*="minmax(380px"],[style*="minmax(340px"],[style*="minmax(300px"],[style*="minmax(280px"],[style*="minmax(260px"]{grid-template-columns:1fr !important}
+  [style*="min-width: 210px"]{min-width:0 !important;flex:1 1 100% !important}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#look-svg{transition:none !important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main style="background: #F6F1E9; color: #1E1915; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.65; min-height: 100vh">
+<main style="background: #0B0A09; color: #F4EDE3; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow: hidden">
 
-<header style="max-width: 1240px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; border-bottom: 2px solid #1E1915">
-<a href="#top" style="display: flex; align-items: center; gap: 14px; text-decoration: none">
-<svg width="40" height="40" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" fill="#1E1915"></rect><g fill="none" stroke="#F4EDE3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M44 72V48h24M132 48h24v24M156 128v24h-24M68 152H44v-24"></path></g><circle cx="112" cy="94" r="30" fill="#E0702A"></circle><rect x="58" y="132" width="84" height="6" rx="3" fill="#F4EDE3"></rect></svg>
-<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 30px; letter-spacing: 0.14em; color: #1E1915">LUMORA FILM</span>
-</a>
-<nav style="display: flex; flex-wrap: wrap; gap: 6px 26px; margin-left: auto; font-size: 15px">
-<a href="#films" style="text-decoration: none; color: #4A423B">The films</a>
-<a href="#inside" style="text-decoration: none; color: #4A423B">Inside</a>
-<a href="#how" style="text-decoration: none; color: #4A423B">How it works</a>
-<a href="#notes" style="text-decoration: none; color: #4A423B">What's new</a>
-<a href="#faq" style="text-decoration: none; color: #4A423B">Q&amp;A</a>
-</nav>
-<a href="#download" style="background: #1E1915; color: #F6F1E9; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 22px; border-radius: 999px">Get the app</a>
-</header>
+<div style="background: #0B0A09; border-bottom: 1px solid #2A2522; overflow: hidden; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.14em; color: #E0702A; padding: 10px 0">
+<span class="ticker" style="display: inline-block; padding-left: 40px">★ NOW SHOWING ON WINDOWS AND MAC ★ THE WEB VERSION CLOSES SOON ★ FREE ADMISSION ★ NOW SHOWING ON WINDOWS AND MAC ★ THE WEB VERSION CLOSES SOON ★ FREE ADMISSION ★</span>
+</div>
 
-<section id="top">
-<figure style="margin: 0">
-<div style="height: 640px; overflow: hidden; background: #2E3A5C">
-<img src="images/cover-classic-neg.jpg" width="2000" height="1125" fetchpriority="high" alt="Mt Fuji at sunset under orange clouds, edited in Lumora Film with Classic Neg" style="width: 100%; height: 100%; object-fit: cover; object-position: center 70%; display: block">
+<section style="position: relative; background: #000">
+<div style="height: 72px; background: #000"></div>
+<div style="position: relative; height: 700px; overflow: hidden">
+<img id="hero-img" src="images/cover-classic-neg.jpg" width="2000" height="1125" fetchpriority="high" alt="Mt Fuji at sunset, edited in Lumora Film" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 72%">
+<svg width="100%" height="100%" style="position: absolute; inset: 0; opacity: 0.18; mix-blend-mode: overlay; pointer-events: none" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grain)"></rect></svg>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.25) 48%, rgba(0,0,0,0) 70%)"></div>
+<div style="position: absolute; left: 40px; top: 32px; width: 46px; height: 46px; border-left: 3px solid #F4EDE3; border-top: 3px solid #F4EDE3"></div>
+<div style="position: absolute; right: 40px; top: 32px; width: 46px; height: 46px; border-right: 3px solid #F4EDE3; border-top: 3px solid #F4EDE3"></div>
+<div style="position: absolute; left: 40px; bottom: 32px; width: 46px; height: 46px; border-left: 3px solid #F4EDE3; border-bottom: 3px solid #F4EDE3"></div>
+<div style="position: absolute; right: 40px; bottom: 32px; width: 46px; height: 46px; border-right: 3px solid #F4EDE3; border-bottom: 3px solid #F4EDE3"></div>
+<div style="position: absolute; right: 106px; top: 40px; display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.08em"><span style="width: 10px; height: 10px; border-radius: 50%; background: #E0702A"></span><span id="hero-name">CLASSIC NEG</span> · 00:00:24:12</div>
+<div style="position: relative; height: 100%; max-width: 1280px; margin: 0 auto; padding: 0 110px; display: flex; flex-direction: column; justify-content: center; gap: 18px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.18em; color: #E0702A">A LUMORA FILM PRODUCTION</span>
+<h1 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 150px; line-height: 0.9; text-transform: uppercase; max-width: 760px">Film looks.<br><span style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; text-transform: none; font-size: 118px; color: #E0702A">now on</span><br>desktop.</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px">
+<a href="#tickets" style="display: inline-flex; align-items: center; gap: 14px; min-width: 210px; background: #F4EDE3; color: #0B0A09; border: 1.5px solid #F4EDE3; text-decoration: none; padding: 12px 20px 12px 16px; border-radius: 14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #6B625A">DOWNLOAD FOR</span><span style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Windows</span></span></a>
+<a href="#tickets" style="display: inline-flex; align-items: center; gap: 14px; min-width: 210px; background: #F4EDE3; color: #0B0A09; border: 1.5px solid #F4EDE3; text-decoration: none; padding: 12px 20px 12px 16px; border-radius: 14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"></rect><path d="M2 19h20"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #6B625A">DOWNLOAD FOR</span><span style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Mac</span></span></a>
+<a href="#tickets" style="display: inline-flex; align-items: center; gap: 14px; min-width: 210px; background: rgba(11,10,9,0.55); color: #F4EDE3; border: 1.5px solid #F4EDE3; text-decoration: none; padding: 12px 20px 12px 16px; border-radius: 14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"></rect><path d="M11 18h2"></path></svg><span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #CFC8C0">ALSO FREE ON</span><span style="font-family: Anton, Impact, sans-serif; font-size: 24px; letter-spacing: 0.04em; text-transform: uppercase">Android</span></span></a>
 </div>
-<figcaption style="max-width: 1240px; margin: 0 auto; padding: 10px 32px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #6B625A">ON THE COVER — MT FUJI AT SUNSET, EDITED IN LUMORA FILM · CLASSIC NEG · GRAIN WEAK · DR400 · PHOTO: <a href="https://unsplash.com/photos/snow-capped-mount-fuji-at-sunrise-with-vibrant-clouds-zHRlfpTGXx8" style="color: #6B625A">JAYESH PATEL ON UNSPLASH</a></figcaption>
-</figure>
-
-<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-end">
-<div style="flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<a href="#notes" style="align-self: flex-start; text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.05em; color: #B4531A; border-bottom: 1px solid #B4531A; padding-bottom: 2px">NEW IN V1.2.1 — FILM DESK IS NOW LUMORA FILM →</a>
-<h1 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(56px, 8vw, 112px); line-height: 0.98; letter-spacing: -0.02em">Film looks,<br><em style="font-style: italic; color: #B4531A">for every frame.</em></h1>
 </div>
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 8px">
-<p style="margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; line-height: 1.5; color: #3A332D">Twenty classic film simulations and real in-camera settings, for your JPEG and RAW photos. On your phone, or on any screen in a browser.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://github.com/julian-ymo/Film-Desk/releases/latest/download/LumoraFilm.apk" download="LumoraFilm.apk" style="display: inline-flex; align-items: center; gap: 10px; background: #1E1915; color: #F6F1E9; text-decoration: none; font-weight: 600; padding: 15px 24px; border-radius: 999px">Download for Android <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: 0.75" data-version>v1.2.1</span></a>
-<a href="https://julian-ymo.github.io/Film-Desk/" style="display: inline-flex; align-items: center; gap: 10px; border: 1.5px solid #1E1915; color: #1E1915; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px">Open on PC or tablet</a>
 </div>
-<p style="margin: 0; font-size: 14px; color: #6B625A">Free · No account · Photos never leave your device</p>
+<div style="height: 72px; background: #000; display: flex; align-items: center">
+<div style="max-width: 1280px; width: 100%; margin: 0 auto; padding: 0 40px; display: flex; align-items: center; gap: 14px">
+<svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="44" fill="#F4EDE3"></rect><g fill="none" stroke="#0B0A09" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M44 72V48h24M132 48h24v24M156 128v24h-24M68 152H44v-24"></path></g><circle cx="112" cy="94" r="30" fill="#E0702A"></circle><rect x="58" y="132" width="84" height="6" rx="3" fill="#0B0A09"></rect></svg>
+<span style="font-family: Anton, Impact, sans-serif; font-size: 20px; letter-spacing: 0.14em">LUMORA FILM</span>
+<span class="rated" style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #8A8076">RATED F · FOR FILM LOVERS · 20 SIMULATIONS · RAW · AI</span>
 </div>
 </div>
 </section>
 
-<section id="films" style="background: #EFE7DB; border-top: 1px solid #D9CFC2; border-bottom: 1px solid #D9CFC2">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid #1E1915; padding-bottom: 20px">
-<div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #B4531A">NO. 01 — THE FILMS</span>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em">Twenty films. <em style="font-style: italic">One tap each.</em></h2>
+<section style="background: #161412; padding: 0 0 56px">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 64px; line-height: 1; text-transform: uppercase">Pick your grade.</h2>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">TAP A FRAME · THE SCREEN ABOVE CHANGES</span>
 </div>
-<span style="font-size: 15px; color: #6B625A; max-width: 320px">Tap a film on the right to see it on the photo.</span>
+<div style="background: #0B0A09; padding: 14px 0">
+<div style="display: flex; gap: 24px; padding: 0 40px 12px; overflow: hidden"><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i></div>
+<div id="strip" style="display: flex; gap: 12px; padding: 0 40px; overflow-x: auto">
+<button type="button" class="frame" data-film="provia" data-name="PROVIA" aria-pressed="false" style="flex: 0 0 248px; padding: 0; border: 3px solid transparent; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/provia.jpg" alt="Provia" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: brightness(0.7)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #8A8076">01 PROVIA</span>
+</button><button type="button" class="frame" data-film="velvia" data-name="VELVIA" aria-pressed="false" style="flex: 0 0 248px; padding: 0; border: 3px solid transparent; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/velvia.jpg" alt="Velvia" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: brightness(0.7)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #8A8076">02 VELVIA</span>
+</button><button type="button" class="frame" data-film="astia" data-name="ASTIA" aria-pressed="false" style="flex: 0 0 248px; padding: 0; border: 3px solid transparent; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/astia.jpg" alt="Astia" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: brightness(0.7)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #8A8076">03 ASTIA</span>
+</button><button type="button" class="frame" data-film="cchrome" data-name="CLASSIC CHROME" aria-pressed="false" style="flex: 0 0 248px; padding: 0; border: 3px solid transparent; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/cchrome.jpg" alt="Classic Chrome" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: brightness(0.7)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #8A8076">04 CLASSIC CHROME</span>
+</button><button type="button" class="frame" data-film="cneg" data-name="CLASSIC NEG" aria-pressed="true" style="flex: 0 0 248px; padding: 0; border: 3px solid #E0702A; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/cneg.jpg" alt="Classic Neg" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: none">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #E0702A">05 CLASSIC NEG</span>
+</button><button type="button" class="frame" data-film="nneg" data-name="NOSTALGIC NEG" aria-pressed="false" style="flex: 0 0 248px; padding: 0; border: 3px solid transparent; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/nneg.jpg" alt="Nostalgic Neg" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: brightness(0.7)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #8A8076">06 NOSTALGIC NEG</span>
+</button><button type="button" class="frame" data-film="eterna" data-name="ETERNA" aria-pressed="false" style="flex: 0 0 248px; padding: 0; border: 3px solid transparent; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/eterna.jpg" alt="Eterna" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: brightness(0.7)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #8A8076">07 ETERNA</span>
+</button><button type="button" class="frame" data-film="acros" data-name="ACROS" aria-pressed="false" style="flex: 0 0 248px; padding: 0; border: 3px solid transparent; background: transparent; color: #F4EDE3; cursor: pointer; font: inherit; text-align: left; display: flex; flex-direction: column; gap: 8px">
+<img src="images/films/acros.jpg" alt="Acros" loading="lazy" style="width: 100%; height: 140px; object-fit: cover; display: block; filter: brightness(0.7)">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; padding: 0 8px 8px; color: #8A8076">08 ACROS</span>
+</button>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<figure style="margin: 0; flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="aspect-ratio: 4 / 5; overflow: hidden; background: #2B2A2E">
-<svg width="100%" height="100%" viewBox="0 0 240 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="City street at dusk with the selected film" id="look-svg" style="filter: saturate(0.85) contrast(1.2) hue-rotate(-8deg) sepia(0.15); transition: filter 0.35s ease"><rect width="240" height="300" fill="#E9A980"></rect><circle cx="170" cy="70" r="28" fill="#F6D08A"></circle><rect x="0" y="90" width="70" height="210" fill="#3E4A5C"></rect><rect x="70" y="130" width="60" height="170" fill="#7A4B3F"></rect><rect x="130" y="105" width="50" height="195" fill="#4F6A6B"></rect><rect x="180" y="150" width="60" height="150" fill="#8C6A4E"></rect><rect x="14" y="115" width="12" height="16" fill="#F2C766"></rect><rect x="40" y="145" width="12" height="16" fill="#F2C766"></rect><rect x="14" y="180" width="12" height="16" fill="#F2C766"></rect><rect x="86" y="160" width="10" height="14" fill="#F2C766"></rect><rect x="108" y="195" width="10" height="14" fill="#F2C766"></rect><rect x="144" y="135" width="10" height="14" fill="#F2C766"></rect><rect x="196" y="180" width="12" height="14" fill="#F2C766"></rect><rect x="0" y="250" width="240" height="50" fill="#2B2A2E"></rect><rect x="20" y="272" width="30" height="4" fill="#D9D2C5"></rect><rect x="105" y="272" width="30" height="4" fill="#D9D2C5"></rect><rect x="190" y="272" width="30" height="4" fill="#D9D2C5"></rect><rect x="150" y="222" width="44" height="28" rx="6" fill="#C2473A"></rect><circle cx="160" cy="252" r="6" fill="#121110"></circle><circle cx="184" cy="252" r="6" fill="#121110"></circle></svg>
-</div>
-<figcaption aria-live="polite" style="display: flex; flex-direction: column; gap: 4px"><span style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline"><span id="look-name" style="font-family: Fraunces, Georgia, serif; font-size: 26px">Classic Neg</span><span id="look-note" style="font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 18px; color: #6B625A">Hard, nostalgic</span></span></figcaption>
-</figure>
-<div role="group" aria-label="Film simulations" style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
-<div id="film-list"></div>
-<p style="margin: 16px 0 0; font-size: 14px; color: #6B625A">…and twelve more in the app, including Reala Ace.</p>
-</div>
-</div>
-</div>
-</section>
-
-<section id="inside">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 56px">
-<div style="display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #1E1915; padding-bottom: 20px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #B4531A">NO. 02 — INSIDE THE APP</span>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em">Edit the way <em style="font-style: italic">you shoot.</em></h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 56px">
-<article style="display: flex; flex-direction: column; gap: 10px; border-top: 3px solid #E0702A; padding-top: 18px">
-<div style="display: flex; align-items: baseline; gap: 12px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">RAW editing</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em; color: #B4531A">NEW</span></div>
-<p style="margin: 0; color: #4A423B">Open RAF, DNG, CR3, NEF, ARW and other RAW files on Android or the web. Each one opens with the white balance you shot with, then every tool works as usual.</p>
-</article>
-<article style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #1E1915; padding-top: 18px">
-<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Q menu</h3>
-<p style="margin: 0; color: #4A423B">Grain, color chrome, white balance shift, dynamic range, highlight and shadow tone, all on one screen like a camera.</p>
-</article>
-<article style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #1E1915; padding-top: 18px">
-<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Pro tools</h3>
-<p style="margin: 0; color: #4A423B">Curves, exposure, 8-band color, vignette and glow, for when a film look is only the starting point.</p>
-</article>
-</div>
-
-<blockquote style="margin: 8px 0; padding: 40px 0; border-top: 1px solid #D9CFC2; border-bottom: 1px solid #D9CFC2; text-align: center">
-<p style="margin: 0 auto; max-width: 900px; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: clamp(30px, 4vw, 46px); line-height: 1.25">“Every camera setting on one screen, just like the quick menu on a real camera.”</p>
-</blockquote>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px 56px">
-<article style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #1E1915; padding-top: 18px">
-<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Recipes</h3>
-<p style="margin: 0; color: #4A423B">Save the settings you love as a recipe and apply them to any photo in one tap. Share them with friends as text.</p>
-</article>
-<article style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #1E1915; padding-top: 18px">
-<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Crop and export</h3>
-<p style="margin: 0; color: #4A423B">Frame with crop and straighten, then save JPEG, PNG or WebP at full quality, with your camera info kept.</p>
-</article>
-<article style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #1E1915; padding-top: 18px">
-<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Phone, PC and tablet</h3>
-<p style="margin: 0; color: #4A423B">Use the Android app, or open the web version in any browser. Both edit RAW files, and nothing leaves your device.</p>
-</article>
-</div>
+<div style="display: flex; gap: 24px; padding: 12px 40px 0; overflow: hidden"><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i><i style="flex: 0 0 22px; height: 14px; border-radius: 3px; background: #2A2522"></i></div>
 </div>
 </section>
 
-<section id="how" style="border-top: 1px solid #D9CFC2">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #1E1915; padding-bottom: 20px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #B4531A">NO. 03 — HOW IT WORKS</span>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em">Three steps. <em style="font-style: italic">That's all.</em></h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: Fraunces, Georgia, serif; font-size: 88px; line-height: 1; color: #E0702A">1</span><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Open a photo</h3><p style="margin: 0; color: #4A423B">Pick a JPEG or RAW file from your gallery or files.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: Fraunces, Georgia, serif; font-size: 88px; line-height: 1; color: #E0702A">2</span><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Choose a film</h3><p style="margin: 0; color: #4A423B">Tap a simulation, then fine-tune it in the Q menu.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: Fraunces, Georgia, serif; font-size: 88px; line-height: 1; color: #E0702A">3</span><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 26px">Save and share</h3><p style="margin: 0; color: #4A423B">Export at full quality, ready for Instagram or print.</p></div>
-</div>
+<section style="max-width: 1280px; margin: 0 auto; padding: 88px 40px 40px">
+<h2 style="margin: 0 0 28px; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 64px; text-transform: uppercase">Featuring</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<article style="background: #161412; overflow: hidden; display: flex; flex-direction: column"><div style="height: 30px; background: repeating-linear-gradient(-45deg, #F4EDE3 0 18px, #0B0A09 18px 36px)"></div><div style="padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">SCENE 01 · TAKE 1</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 38px; text-transform: uppercase">AI Cull</h3><p style="margin: 0; color: #CFC8C0">Picks your sharpest, best shots from a whole shoot. You only edit the keepers.</p></div></article>
+<article style="background: #161412; overflow: hidden; display: flex; flex-direction: column"><div style="height: 30px; background: repeating-linear-gradient(-45deg, #E0702A 0 18px, #0B0A09 18px 36px)"></div><div style="padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">SCENE 02 · TAKE 1</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 38px; text-transform: uppercase">AI noise reduction</h3><p style="margin: 0; color: #CFC8C0">Night and high-ISO shots come out clean, right on your own computer.</p></div></article>
+<article style="background: #161412; overflow: hidden; display: flex; flex-direction: column"><div style="height: 30px; background: repeating-linear-gradient(-45deg, #F4EDE3 0 18px, #0B0A09 18px 36px)"></div><div style="padding: 26px; display: flex; flex-direction: column; gap: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">SCENE 03 · TAKE 1</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 38px; text-transform: uppercase">Card to final cut</h3><p style="margin: 0; color: #CFC8C0">Import from SD card, Q Menu, Pro Edit with masks and healing, then batch export.</p></div></article>
 </div>
 </section>
 
-<section id="notes" style="background: #EFE7DB; border-top: 1px solid #D9CFC2; border-bottom: 1px solid #D9CFC2">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 40px 72px">
-<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #B4531A">NO. 04 — WHAT'S NEW</span>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em">Latest <em style="font-style: italic">updates.</em></h2>
-<p style="margin: 8px 0 0; color: #6B625A">Every update, newest first.</p>
+<section style="max-width: 1280px; margin: 0 auto; padding: 48px 40px 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px"><h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 64px">The desktop app, in four acts</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">FROM CARD TO FINAL CUT</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px 32px"><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">ACT I</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Import</h3><p style="margin: 0; color: #CFC8C0">Read photos straight from your SD card or USB drive into a Library. Copy and paste edits across photos, reset with undo.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">ACT II</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Q Menu</h3><p style="margin: 0; color: #CFC8C0">Every camera setting on one screen: film, grain, color chrome, white balance shift, dynamic range, highlight and shadow tone.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">ACT III</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Pro Edit</h3><p style="margin: 0; color: #CFC8C0">Crop, perspective, masks, glow, healing and lens corrections, with history and snapshots so you can always step back.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">ACT IV</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Export</h3><p style="margin: 0; color: #CFC8C0">Export one photo or a whole shoot at once, with your camera info kept on every file.</p></article></div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 40px">
+<blockquote style="margin: 0; padding: 56px 0; border-top: 1px solid #2A2522; border-bottom: 1px solid #2A2522; text-align: center"><p style="margin: 0 auto; max-width: 980px; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 52px; line-height: 1.2">“Every camera setting on one screen, just like the quick menu on a real camera.”</p></blockquote>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 40px 40px">
+<h2 style="margin: 0 0 28px; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 64px">Also starring</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px 32px"><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">★</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">RAW editing</h3><p style="margin: 0; color: #CFC8C0">Open RAF, DNG, CR2/CR3, NEF, ARW, ORF, RW2 and more, with the white balance you shot with.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">★</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">20 film simulations</h3><p style="margin: 0; color: #CFC8C0">Classic Neg, Classic Chrome, Velvia, Acros and more, tuned against a real camera.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">★</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Recipes</h3><p style="margin: 0; color: #CFC8C0">Save the settings you love as a recipe, apply them in one tap, and share them with friends as text.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">★</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Ratings and compare</h3><p style="margin: 0; color: #CFC8C0">Flag, rate and label your photos, and compare versions side by side.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">★</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">The Android app</h3><p style="margin: 0; color: #CFC8C0">The same films and recipes on your phone, free, with updates that install over the old version.</p></article><article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">★</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Private by design</h3><p style="margin: 0; color: #CFC8C0">No account and no upload. Every edit, including the AI tools, happens on your own device.</p></article></div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 40px">
+<h2 style="margin: 0 0 28px; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 64px">In three shots</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 110px; line-height: 1; color: #E0702A">1</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Open a photo</h3><p style="margin: 0; color: #CFC8C0">Import from your SD card, or pick a JPEG or RAW file.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 110px; line-height: 1; color: #E0702A">2</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Choose a film</h3><p style="margin: 0; color: #CFC8C0">Tap a simulation, then fine-tune it in the Q Menu.</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 110px; line-height: 1; color: #E0702A">3</span><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px">Save and share</h3><p style="margin: 0; color: #CFC8C0">Export at full quality, ready for Instagram or print.</p></div>
 </div>
-<div id="update-list" style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
-<article style="display: flex; flex-direction: column; gap: 22px; border-top: 1px solid #1E1915; padding-top: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px">
-<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 36px">Version 1.2.1</h3>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em; background: #1E1915; color: #F6F1E9; padding: 3px 10px; border-radius: 999px">LATEST</span>
-<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B625A">27 NOV 2026</span>
-</div>
-<ul style="margin: 0; padding-left: 18px; color: #3A332D; display: flex; flex-direction: column; gap: 6px">
-<li>New name: Film Desk is now Lumora Film, with a new Viewfinder icon</li>
-<li>Exported photos are saved in Pictures/LumoraFilm</li>
-<li>Installs over the old app, so your recipes and settings stay</li>
-</ul>
+</section>
+
+<section id="tickets" style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 88px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px"><h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 64px; text-transform: uppercase">Get your ticket</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">ADMISSION: FREE</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px">
+<article style="position: relative; display: flex; background: #F4EDE3; color: #0B0A09; border-radius: 10px; min-height: 180px">
+<div style="flex: 1; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em">ADMIT ONE · SEAT W</span><span style="font-family: Anton, Impact, sans-serif; font-size: 44px; line-height: 1; text-transform: uppercase">Windows</span><span style="font-size: 14px; color: #4D4640">Windows 10 / 11 · 64-bit · .exe <span data-meta="win"></span></span></div>
+<div style="width: 0; border-left: 2px dashed #B5AA9C; margin: 14px 0"></div>
+<a href="https://github.com/julian-ymo/lumora-film-downloads/releases/latest/download/LumoraFilm-Setup.exe" data-dl="win" style="width: 110px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #0B0A09; font-family: Anton, Impact, sans-serif; font-size: 22px; writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.1em">DOWNLOAD</a>
+<span style="position: absolute; top: -12px; right: 99px; width: 24px; height: 24px; border-radius: 50%; background: #0B0A09"></span><span style="position: absolute; bottom: -12px; right: 99px; width: 24px; height: 24px; border-radius: 50%; background: #0B0A09"></span>
 </article>
-<article style="display: flex; flex-direction: column; gap: 22px; border-top: 1px solid #D9CFC2; padding-top: 20px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px">
-<h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 28px">Version 1.2</h3>
-<span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #6B625A">26 NOV 2026</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 40px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #6B625A">ANDROID APP</span>
-<ul style="margin: 0; padding-left: 18px; color: #3A332D; display: flex; flex-direction: column; gap: 6px">
-<li>Edit RAW files: RAF, DNG, CR2/CR3, NEF, ARW, ORF, RW2 and more</li>
-<li>Supports newer cameras like X-T5, X100VI and GFX 100 II</li>
-<li>Better RAW exposure with no clipped highlights</li>
-<li>Import skips files that aren't photos</li>
-</ul>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #6B625A">WEB VERSION</span>
-<ul style="margin: 0; padding-left: 18px; color: #3A332D; display: flex; flex-direction: column; gap: 6px">
-<li>Edit RAW files, the same way as the app</li>
-<li>Camera info from RAW files is kept on export</li>
-<li>Works offline and installs like an app</li>
-</ul>
-</div>
-</div>
+<article style="position: relative; display: flex; background: #F4EDE3; color: #0B0A09; border-radius: 10px; min-height: 180px">
+<div style="flex: 1; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em">ADMIT ONE · SEAT M</span><span style="font-family: Anton, Impact, sans-serif; font-size: 44px; line-height: 1; text-transform: uppercase">Mac</span><span style="font-size: 14px; color: #4D4640">macOS · .dmg <span data-meta="mac"></span></span></div>
+<div style="width: 0; border-left: 2px dashed #B5AA9C; margin: 14px 0"></div>
+<a href="https://github.com/julian-ymo/lumora-film-downloads/releases/latest/download/LumoraFilm-Mac-x64.dmg" data-dl="mac" style="width: 110px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #0B0A09; font-family: Anton, Impact, sans-serif; font-size: 22px; writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.1em">DOWNLOAD</a>
+<span style="position: absolute; top: -12px; right: 99px; width: 24px; height: 24px; border-radius: 50%; background: #0B0A09"></span><span style="position: absolute; bottom: -12px; right: 99px; width: 24px; height: 24px; border-radius: 50%; background: #0B0A09"></span>
+</article>
+<article style="position: relative; display: flex; background: #E0702A; color: #0B0A09; border-radius: 10px; min-height: 180px">
+<div style="flex: 1; padding: 24px 26px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em">ADMIT ONE · SEAT A</span><span style="font-family: Anton, Impact, sans-serif; font-size: 44px; line-height: 1; text-transform: uppercase">Android</span><span style="font-size: 14px; color: #3A1E0C">Any Android phone · v1.2.1 · .apk</span></div>
+<div style="width: 0; border-left: 2px dashed #8A3B12; margin: 14px 0"></div>
+<a href="https://github.com/julian-ymo/Film-Desk/releases/latest/download/LumoraFilm.apk" data-dl="apk" style="width: 110px; display: flex; align-items: center; justify-content: center; text-decoration: none; color: #0B0A09; font-family: Anton, Impact, sans-serif; font-size: 22px; writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.1em">DOWNLOAD</a>
+<span style="position: absolute; top: -12px; right: 99px; width: 24px; height: 24px; border-radius: 50%; background: #0B0A09"></span><span style="position: absolute; bottom: -12px; right: 99px; width: 24px; height: 24px; border-radius: 50%; background: #0B0A09"></span>
 </article>
 </div>
+</section>
+
+<section id="install" style="max-width: 1280px; margin: 0 auto; padding: 0 40px 72px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 64px">Installation guide</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">ABOUT 2 MINUTES · NO ACCOUNT NEEDED</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px">
+<article style="background: #161412; padding: 30px 32px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px"><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 40px">Windows</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">WINDOWS 10 / 11 · 64-BIT</span></div><ol style="margin: 0; padding: 0; list-style: none"><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">01</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Download the installer</b><span style="color: #CFC8C0; font-size: 15px">Tap the Windows ticket above. The file <b style="color: #F4EDE3; font-weight: 600">LumoraFilm-Setup.exe</b> saves to your Downloads folder.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">02</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Open it</b><span style="color: #CFC8C0; font-size: 15px">Double-click the file in Downloads, or open it from your browser's download bar.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">03</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Get past the blue warning</b><span style="color: #CFC8C0; font-size: 15px">Windows may show "Windows protected your PC" because Lumora Film is a new app. Click <b style="color: #F4EDE3; font-weight: 600">More info</b>, then <b style="color: #F4EDE3; font-weight: 600">Run anyway</b>.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">04</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Follow the installer</b><span style="color: #CFC8C0; font-size: 15px">Choose where to install, then click Install. It can take a minute, because all the AI tools are included in the installer.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">05</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Start editing</b><span style="color: #CFC8C0; font-size: 15px">Open <b style="color: #F4EDE3; font-weight: 600">Lumora Film</b> from the Start menu or the desktop shortcut, then import from your SD card.</span></div></li></ol></article>
+<article style="background: #161412; padding: 30px 32px; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px"><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 40px">Mac</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">MACOS · DISK IMAGE</span></div><ol style="margin: 0; padding: 0; list-style: none"><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">01</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Download the disk image</b><span style="color: #CFC8C0; font-size: 15px">Tap the Mac ticket above. The file <b style="color: #F4EDE3; font-weight: 600">LumoraFilm-Mac-x64.dmg</b> saves to your Downloads folder.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">02</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Open it</b><span style="color: #CFC8C0; font-size: 15px">Double-click the .dmg file. A window opens showing Lumora Film and your Applications folder.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">03</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Drag to Applications</b><span style="color: #CFC8C0; font-size: 15px">Drag the <b style="color: #F4EDE3; font-weight: 600">Lumora Film</b> icon onto the Applications folder, then eject the disk image.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">04</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Allow it the first time</b><span style="color: #CFC8C0; font-size: 15px">Open Lumora Film from Applications. If macOS says it can't be opened, go to <b style="color: #F4EDE3; font-weight: 600">System Settings › Privacy &amp; Security</b>, scroll down and click <b style="color: #F4EDE3; font-weight: 600">Open Anyway</b>.</span></div></li><li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; padding: 16px 0; border-top: 1px solid #2A2522"><span style="font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 30px; line-height: 1; color: #E0702A">05</span><div style="display: flex; flex-direction: column; gap: 4px"><b style="font-weight: 600; font-size: 17px; color: #F4EDE3">Start editing</b><span style="color: #CFC8C0; font-size: 15px">After the first time, Lumora Film opens normally. Keep it in the Dock for quick access.</span></div></li></ol></article>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+<div style="border: 1px solid #2A2522; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">UPDATING</span><span style="color: #CFC8C0; font-size: 15px">Download the new version and install it the same way. It replaces the old one, and your library and edits stay.</span></div>
+<div style="border: 1px solid #2A2522; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">WHY THE WARNING?</span><span style="color: #CFC8C0; font-size: 15px">Lumora Film is free and independent, so it isn't registered with Microsoft or Apple yet. The warning only shows the first time.</span></div>
+<div style="border: 1px solid #2A2522; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">UNINSTALLING</span><span style="color: #CFC8C0; font-size: 15px">Windows: Settings › Apps › Installed apps › Lumora Film › Uninstall. Mac: drag Lumora Film from Applications to the Bin.</span></div>
+<div style="border: 1px solid #2A2522; padding: 20px 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">LICENSE AGREEMENT</span><span style="color: #CFC8C0; font-size: 15px">The first time you open Lumora Film, you'll be asked to agree to its license. The app is free to use, but please don't copy, resell or share modified versions of it.</span></div>
 </div>
 </section>
 
-<section id="download" style="background: #1E1915; color: #F6F1E9">
-<div style="max-width: 1240px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 72px">
-<div style="flex: 1 1 560px; display: flex; flex-direction: column; gap: 16px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #E0702A">FREE · ANDROID · WEB</span>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: clamp(52px, 7vw, 96px); line-height: 1; letter-spacing: -0.02em; color: #F6F1E9">Get Lumora Film, <em style="font-style: italic; color: #E0702A">free.</em></h2>
+<section id="security" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 72px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px"><h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 64px">Security, straight up</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">WHAT THE WARNINGS MEAN AND HOW TO STAY SAFE</span></div>
+<div style="background: #161412; border-left: 4px solid #E0702A; padding: 24px 28px; display: flex; flex-direction: column; gap: 8px">
+<b style="font-weight: 600; font-size: 19px">Why Windows and macOS warn you</b>
+<p style="margin: 0; color: #CFC8C0">Big companies pay Microsoft and Apple every year to "sign" their apps, which tells your computer who made them. Lumora Film is free and made by one independent developer, so the desktop apps aren't signed yet. That's why Windows shows "Windows protected your PC" and macOS asks you to allow the app. The warning is about an unknown publisher, not about anything found in the app.</p>
 </div>
-<div style="flex: 0 1 340px; display: flex; flex-direction: column; gap: 12px">
-<a href="https://github.com/julian-ymo/Film-Desk/releases/latest/download/LumoraFilm.apk" download="LumoraFilm.apk" style="display: flex; justify-content: space-between; align-items: center; background: #F6F1E9; color: #1E1915; text-decoration: none; font-weight: 600; padding: 18px 24px; border-radius: 999px">Download for Android <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px" data-version>v1.2.1</span></a>
-<a href="https://julian-ymo.github.io/Film-Desk/" style="display: flex; justify-content: space-between; align-items: center; border: 1.5px solid #F6F1E9; color: #F6F1E9; text-decoration: none; font-weight: 600; padding: 17px 24px; border-radius: 999px">Open on PC or tablet <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px" data-version>v1.2.1</span></a>
-<p style="margin: 4px 0 0; font-size: 14px; color: #B5AA9C">Downloads LumoraFilm.apk straight to your phone.</p>
-</div>
-<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; border: 1px dashed #6B625A; border-radius: 20px; padding: 22px 26px; margin-top: 8px">
-<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#E0702A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
-<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<span style="font-family: Fraunces, Georgia, serif; font-size: 24px; color: #F6F1E9">Lumora Film for PC and Mac</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.05em; color: #1E1915; background: #E0702A; padding: 3px 10px; border-radius: 999px">COMING SOON</span>
-</div>
-<p style="margin: 0; font-size: 15px; color: #B5AA9C">Installers for Windows and macOS are on the way. Until then, open the web version in your browser and install it from there.</p>
-</div>
-</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px 40px">
+<article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">ONLY FROM HERE</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">Download from this site only</h3><p style="margin: 0; color: #CFC8C0; font-size: 15px">Get Lumora Film only from the buttons on this page. Don't install copies shared in groups or re-uploaded to other sites, because they could have been changed.</p></article>
+<article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">CHECK THE FILE</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">Make sure it's the real file</h3><p style="margin: 0; color: #CFC8C0; font-size: 15px">The files are <b style="color: #F4EDE3; font-weight: 600">LumoraFilm-Setup.exe</b> for Windows and <b style="color: #F4EDE3; font-weight: 600">LumoraFilm-Mac-x64.dmg</b> for Mac. If the name or size looks different, delete it and download again from here.</p></article>
+<article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">YOUR PHOTOS</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">Your photos stay on your device</h3><p style="margin: 0; color: #CFC8C0; font-size: 15px">No account and no upload. Editing, including AI Cull and AI noise reduction, happens on your own computer or phone.</p></article>
+<article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">ANTIVIRUS</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">If antivirus complains</h3><p style="margin: 0; color: #CFC8C0; font-size: 15px">Some antivirus apps are extra careful with new, unsigned programs. If yours blocks Lumora Film, you can allow it there.</p></article>
+<article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">PERMISSIONS</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">What the app asks for</h3><p style="margin: 0; color: #CFC8C0; font-size: 15px">Lumora Film only needs access to the photos and folders you open with it, such as your SD card. It doesn't need your contacts, location or microphone.</p></article>
+<article style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #E0702A">ANDROID</span><h3 style="margin: 0; font-size: 21px; font-weight: 600">On Android too</h3><p style="margin: 0; color: #CFC8C0; font-size: 15px">Android asks you to allow installs from your browser, because the app isn't from the Play Store. It's the same app, signed with the same key every time, so updates install over the old version.</p></article>
 </div>
 </section>
 
-<section id="faq">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
-<div style="display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid #1E1915; padding-bottom: 20px">
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.06em; color: #B4531A">NO. 05 — QUESTIONS</span>
-<h2 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 400; font-size: 60px; line-height: 1.05; letter-spacing: -0.02em">Questions &amp; <em style="font-style: italic">answers.</em></h2>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 36px 64px">
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Is this the same app as Film Desk?</h3><p style="margin: 0; color: #4A423B">Yes. Film Desk is now called Lumora Film, with a new name and logo. The new version installs over the old one, so your recipes and settings stay.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Is Lumora Film free?</h3><p style="margin: 0; color: #4A423B">Yes. Lumora Film is free to download and use. In a future update, it will show some ads to help keep it free.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Can I edit RAW files?</h3><p style="margin: 0; color: #4A423B">Yes, in the Android app and the web version: RAF, DNG, CR2/CR3, NEF, ARW, ORF, RW2 and more. In the app, use Files on the Import screen if the photo picker doesn't show them.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">How do I install the APK?</h3><p style="margin: 0; color: #4A423B">Tap "Download for Android" on your phone. LumoraFilm.apk downloads straight away: open it, and allow installs when Android asks. New versions install over the old one.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">How do I install it from my browser?</h3><p style="margin: 0; color: #4A423B">Open the web version, then add it like an app. It gets its own icon, and once it's installed you can use it offline, with no internet connection.</p><ul style="margin: 0; padding-left: 18px; color: #4A423B; display: flex; flex-direction: column; gap: 4px"><li><b style="font-weight: 600; color: #1E1915">PC or Mac (Chrome, Edge):</b> click the install icon at the right end of the address bar, or open the browser menu and choose Install.</li><li><b style="font-weight: 600; color: #1E1915">iPhone or iPad (Safari):</b> tap Share, then Add to Home Screen.</li></ul></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Are my photos uploaded anywhere?</h3><p style="margin: 0; color: #4A423B">No. Your photos are edited on your own device and never leave it.</p></div>
-<div style="display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 22px">Is it made by a camera company?</h3><p style="margin: 0; color: #4A423B">No. Lumora Film is an independent app and isn't affiliated with or endorsed by any camera maker.</p></div>
-</div>
-</div>
+<section id="updates" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 72px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 16px"><h2 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 64px">Release notes</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">NEWEST FIRST</span></div>
+<article style="border-top: 1px solid #3A332D; padding: 22px 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 34px"><span data-desk-version>New</span> · Desktop premiere</h3><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; background: #E0702A; color: #0B0A09; padding: 3px 10px; border-radius: 999px">LATEST</span><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">11 DEC 2026</span></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 40px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">WINDOWS AND MAC</span><ul style="margin: 0; padding-left: 18px; color: #CFC8C0; display: flex; flex-direction: column; gap: 4px"><li>Lumora Film for Windows and Mac: Import, Q Menu, Pro Edit and Export</li><li>AI Cull and AI noise reduction, running on your computer</li></ul></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">WEB VERSION</span><ul style="margin: 0; padding-left: 18px; color: #CFC8C0; display: flex; flex-direction: column; gap: 4px"><li>Closing soon: please move to the desktop app</li></ul></div></div></article>
+<article style="border-top: 1px solid #3A332D; padding: 22px 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 34px">v1.2.1</h3><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">27 NOV 2026</span></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 40px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">ANDROID APP</span><ul style="margin: 0; padding-left: 18px; color: #CFC8C0; display: flex; flex-direction: column; gap: 4px"><li>New name: Film Desk is now Lumora Film, with a new Viewfinder icon</li><li>Exported photos are saved in Pictures/LumoraFilm</li><li>Installs over the old app, so your recipes and settings stay</li></ul></div></div></article>
+<article style="border-top: 1px solid #3A332D; padding: 22px 0; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 34px">v1.2</h3><span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A8076">26 NOV 2026</span></div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 40px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">ANDROID APP</span><ul style="margin: 0; padding-left: 18px; color: #CFC8C0; display: flex; flex-direction: column; gap: 4px"><li>Edit RAW files: RAF, DNG, CR2/CR3, NEF, ARW, ORF, RW2 and more</li><li>Supports newer cameras like X-T5, X100VI and GFX 100 II</li><li>Better RAW exposure with no clipped highlights</li><li>Import skips files that aren't photos</li></ul></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8A8076">WEB VERSION</span><ul style="margin: 0; padding-left: 18px; color: #CFC8C0; display: flex; flex-direction: column; gap: 4px"><li>Edit RAW files, the same way as the app</li><li>Works offline and installs like an app</li></ul></div></div></article>
 </section>
 
-<footer style="border-top: 2px solid #1E1915">
-<div style="max-width: 1240px; margin: 0 auto; padding: 32px; display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; font-size: 14px; color: #6B625A">
-<span style="font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 20px; letter-spacing: 0.14em; color: #1E1915">LUMORA FILM</span>
-<span>© 2026 Lumora Film · <span data-version>v1.2.1</span></span>
-<span>Mt Fuji photo by <a href="https://unsplash.com/photos/snow-capped-mount-fuji-at-sunrise-with-vibrant-clouds-zHRlfpTGXx8" style="color: #6B625A">Jayesh Patel</a> on Unsplash</span>
-<a href="#download" style="margin-left: auto; color: #4A423B">Download</a>
-<a href="#faq" style="color: #4A423B">Q&amp;A</a>
-</div>
+<section id="faq" style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 88px">
+<h2 style="margin: 0 0 28px; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 64px">Questions</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 28px 48px"><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Is this the same app as Film Desk?</h3><p style="margin: 0; color: #CFC8C0">Yes. Film Desk is now called Lumora Film, with a new name and logo. On Android, the new version installs over the old one, so your recipes and settings stay.</p></div><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Is Lumora Film free?</h3><p style="margin: 0; color: #CFC8C0">Yes, on Windows, Mac and Android. In a future update, it will show some ads to help keep it free.</p></div><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">What happens to the web version?</h3><p style="margin: 0; color: #CFC8C0">It's closing soon. The desktop app does everything it did and more, and works without an internet connection.</p></div><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Why does my computer show a warning?</h3><p style="margin: 0; color: #CFC8C0">Lumora Film is free and independent, so the desktop apps aren't signed with Microsoft or Apple yet. See "Security, straight up" above for what this means, and the installation guide for how to open it.</p></div><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Can I edit RAW files?</h3><p style="margin: 0; color: #CFC8C0">Yes, on Windows, Mac and Android. Every tool works on RAW the same way as on a JPEG: film simulations, the Q Menu, Pro Edit, crop and export.</p>
+<ul style="margin: 0; padding-left: 18px; color: #CFC8C0; display: flex; flex-direction: column; gap: 6px">
+<li><b style="color: #F4EDE3; font-weight: 600">Formats:</b> Fujifilm RAF, DNG, Canon CR2/CR3, Nikon NEF, Sony ARW, Olympus/OM ORF, Panasonic RW2 and more.</li>
+<li><b style="color: #F4EDE3; font-weight: 600">Newer cameras:</b> supports recent bodies like the X-T5, X-T50, X-H2, X-S20, X100VI and GFX 100 II.</li>
+<li><b style="color: #F4EDE3; font-weight: 600">True to your shot:</b> each RAW opens with the white balance you shot with, and highlights aren't clipped.</li>
+<li><b style="color: #F4EDE3; font-weight: 600">On desktop:</b> import RAW files straight from your SD card or USB drive.</li>
+<li><b style="color: #F4EDE3; font-weight: 600">On Android:</b> use Files on the Import screen if the photo picker doesn't show your RAW files. RAW photos get a RAW badge in the Studio.</li>
+<li><b style="color: #F4EDE3; font-weight: 600">Camera info kept:</b> your camera info is saved in the exported photo.</li>
+<li><b style="color: #F4EDE3; font-weight: 600">Good to know:</b> a RAW takes a few seconds to open, and full-size export takes a little longer than a JPEG.</li>
+</ul></div><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">How do I install the Android app?</h3><p style="margin: 0; color: #CFC8C0">Tap the Android ticket on your phone. LumoraFilm.apk downloads straight away: open it, and allow installs when Android asks. New versions install over the old one.</p></div><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Are my photos uploaded anywhere?</h3><p style="margin: 0; color: #CFC8C0">No. Your photos are edited on your own computer or phone and never leave it, including with the AI tools.</p></div><div style="border-top: 1px solid #3A332D; padding-top: 18px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px; font-weight: 600">Is it made by a camera company?</h3><p style="margin: 0; color: #CFC8C0">No. Lumora Film is an independent app and isn't affiliated with or endorsed by any camera maker.</p></div></div>
+</section>
+
+<section style="background: #000; padding: 110px 40px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<span style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 120px; line-height: 1">The End</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.16em; color: #8A8076">OF THE WEB VERSION · CLOSING SOON</span>
+<p style="margin: 8px 0 0; max-width: 560px; color: #CFC8C0">Thanks for watching. The story continues in the free desktop app: same films, more tools, and it works offline.</p>
+<a href="#tickets" style="margin-top: 8px; border: 1.5px solid #F4EDE3; color: #F4EDE3; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 999px">Coming next: Lumora Film for desktop →</a>
+</section>
+
+<footer style="background: #000; border-top: 1px solid #1E1B18; padding: 56px 40px 64px; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.1em; color: #8A8076; display: flex; flex-direction: column; gap: 10px">
+<span>LUMORA FILM</span>
+<span>COVER PHOTOGRAPHY · <a href="https://unsplash.com/photos/snow-capped-mount-fuji-at-sunrise-with-vibrant-clouds-zHRlfpTGXx8" style="color: #CFC8C0">JAYESH PATEL / UNSPLASH</a></span>
+<span>COLOUR GRADE · LUMORA FILM ENGINE</span>
+<span>© 2026 LUMORA FILM · ALL RIGHTS RESERVED</span>
+<span>NO PHOTOS WERE UPLOADED IN THE MAKING OF THIS APP</span>
 </footer>
-
 </main>
 <script>
 (function () {
-  var films = [
-    { id: 'orig', name: 'Original', note: 'No film', f: 'none' },
-    { id: 'provia', name: 'Provia', note: 'True to life', f: 'saturate(1.05)' },
-    { id: 'velvia', name: 'Velvia', note: 'Vivid, punchy', f: 'saturate(1.6) contrast(1.15)' },
-    { id: 'astia', name: 'Astia', note: 'Soft, gentle', f: 'saturate(1.1) brightness(1.05) contrast(0.95)' },
-    { id: 'cchrome', name: 'Classic Chrome', note: 'Muted, documentary', f: 'saturate(0.7) contrast(1.1) sepia(0.12)' },
-    { id: 'cneg', name: 'Classic Neg', note: 'Hard, nostalgic', f: 'saturate(0.85) contrast(1.2) hue-rotate(-8deg) sepia(0.15)' },
-    { id: 'eterna', name: 'Eterna', note: 'Soft, cinematic', f: 'saturate(0.6) contrast(0.9) brightness(1.05)' },
-    { id: 'nneg', name: 'Nostalgic Neg', note: 'Warm amber', f: 'sepia(0.3) saturate(1.1) brightness(1.05)' },
-    { id: 'acros', name: 'Acros', note: 'Black and white', f: 'grayscale(1) contrast(1.2)' }
-  ];
-  function el(tag, style, text) { var e = document.createElement(tag); if (style) e.setAttribute('style', style); if (text != null) e.textContent = text; return e; }
-  var list = document.getElementById('film-list'), svg = document.getElementById('look-svg');
-  var nameEl = document.getElementById('look-name'), noteEl = document.getElementById('look-note');
-  var rows = [];
-  function pick(id) {
-    films.forEach(function (f, i) {
-      var on = f.id === id, r = rows[i];
-      r.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      r.num.style.color = on ? '#B4531A' : '#8A8076';
-      r.name.style.color = on ? '#B4531A' : '#1E1915';
-      r.name.style.fontStyle = on ? 'italic' : 'normal';
-      if (on) { svg.style.filter = f.f; nameEl.textContent = f.name; noteEl.textContent = f.note; }
+  // Film strip: tap a frame to regrade the big photo.
+  var hero = document.getElementById('hero-img'), heroName = document.getElementById('hero-name');
+  var frames = document.querySelectorAll('.frame');
+  function pick(btn) {
+    frames.forEach(function (f) {
+      var on = f === btn;
+      f.setAttribute('aria-pressed', on ? 'true' : 'false');
+      f.style.borderColor = on ? '#E0702A' : 'transparent';
+      f.querySelector('img').style.filter = on ? 'none' : 'brightness(0.7)';
+      f.querySelector('span').style.color = on ? '#E0702A' : '#8A8076';
+    });
+    var id = btn.getAttribute('data-film');
+    hero.src = id === 'cneg' ? 'images/cover-classic-neg.jpg' : 'images/films/' + id + '.jpg';
+    heroName.textContent = btn.getAttribute('data-name');
+  }
+  frames.forEach(function (f) { f.addEventListener('click', function () { pick(f); }); });
+
+  // Downloads: read the latest release from the downloads repo for links, version and size.
+  function mb(n) { return n >= 1073741824 ? (n / 1073741824).toFixed(1) + ' GB' : Math.round(n / 1048576) + ' MB'; }
+  function setSoon(key) {
+    document.querySelectorAll('[data-dl="' + key + '"]').forEach(function (a) {
+      a.setAttribute('data-state', 'soon'); a.removeAttribute('href'); a.textContent = 'SOON';
     });
   }
-  films.forEach(function (f, i) {
-    var b = el('button', 'display:flex;align-items:baseline;gap:20px;width:100%;min-height:56px;padding:12px 4px;border:none;border-bottom:1px solid #D9CFC2;background:transparent;color:#1E1915;text-align:left;cursor:pointer;font:inherit');
-    b.type = 'button';
-    var num = el('span', "font-family:'JetBrains Mono',monospace;font-size:13px;width:28px", String(i + 1).padStart(2, '0'));
-    var name = el('span', 'font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1.1;flex:1', f.name);
-    var note = el('span', 'font-size:14px;color:#6B625A', f.note);
-    b.appendChild(num); b.appendChild(name); b.appendChild(note);
-    b.addEventListener('click', function () { pick(f.id); });
-    list.appendChild(b);
-    rows.push({ btn: b, num: num, name: name });
-  });
-  pick('cneg');
-
-  // Version labels and the update list come from updates.json (newest first).
-  fetch('updates.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
-    if (!data || !data.releases || !data.releases.length) return;
-    var tags = document.querySelectorAll('[data-version]');
-    for (var i = 0; i < tags.length; i++) tags[i].textContent = data.releases[0].version;
-    var box = document.getElementById('update-list');
-    box.textContent = '';
-    data.releases.forEach(function (rel, idx) {
-      var latest = idx === 0;
-      var a = el('article', 'display:flex;flex-direction:column;gap:' + (latest ? 22 : 18) + 'px;border-top:1px solid ' + (latest ? '#1E1915' : '#D9CFC2') + ';padding-top:20px');
-      var head = el('div', 'display:flex;flex-wrap:wrap;align-items:baseline;gap:14px');
-      head.appendChild(el('h3', 'margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:' + (latest ? 36 : 28) + 'px', 'Version ' + rel.version.replace(/^v/i, '')));
-      if (latest) head.appendChild(el('span', "font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.05em;background:#1E1915;color:#F6F1E9;padding:3px 10px;border-radius:999px", 'LATEST'));
-      head.appendChild(el('span', "margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:13px;color:#6B625A", String(rel.date).toUpperCase()));
-      a.appendChild(head);
-      var grid = el('div', 'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px');
-      (rel.groups || []).forEach(function (g) {
-        var col = el('div', 'display:flex;flex-direction:column;gap:8px');
-        col.appendChild(el('span', "font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.06em;color:#6B625A", String(g.label).toUpperCase()));
-        var ul = el('ul', 'margin:0;padding-left:18px;color:#3A332D;display:flex;flex-direction:column;gap:6px');
-        (g.items || []).forEach(function (t) { ul.appendChild(el('li', null, t)); });
-        col.appendChild(ul); grid.appendChild(col);
+  fetch('https://api.github.com/repos/julian-ymo/lumora-film-downloads/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) { setSoon('win'); setSoon('mac'); return; }
+      var find = function (re) { for (var i = 0; i < rel.assets.length; i++) if (re.test(rel.assets[i].name)) return rel.assets[i]; return null; };
+      var map = { win: find(/^LumoraFilm-Setup/i), mac: find(/^LumoraFilm-Mac/i), apk: find(/^LumoraFilm\.apk$/i) };
+      ['win', 'mac', 'apk'].forEach(function (k) {
+        var a = map[k];
+        if (!a) { if (k !== 'apk') setSoon(k); return; }
+        document.querySelectorAll('[data-dl="' + k + '"]').forEach(function (el) { el.href = a.browser_download_url; });
+        var m = document.querySelector('[data-meta="' + k + '"]');
+        if (m) m.textContent = '· ' + mb(a.size);
       });
-      a.appendChild(grid);
-      box.appendChild(a);
-    });
-  }).catch(function () {});
+      var v = (rel.tag_name || '').replace(/^desktop-/i, '');
+      if (v) document.querySelectorAll('[data-desk-version]').forEach(function (el) { el.textContent = 'v' + v.replace(/^v/i, ''); });
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
